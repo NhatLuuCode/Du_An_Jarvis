@@ -1,0 +1,16 @@
+# Bỏ qua file rác của Python
+__pycache__/
+*.py[cod]
+
+# Bỏ qua môi trường ảo (Virtual Environment)
+venv/
+env/
+.venv/
+
+# Bỏ qua file chứa API Key, Mật khẩu (QUAN TRỌNG)
+.env
+api_key.txt
+
+# Bỏ qua các file lỗi hệ thống
+.DS_Store
+venv310/

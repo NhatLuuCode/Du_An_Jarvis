@@ -1,0 +1,116 @@
+# ==================== JARVIS CONFIG ====================
+# Cấu hình JARVIS - Just A Rather Very Intelligent System
+# ========================================================
+
+# --- GENERAL ---
+general:
+  mode: "hybrid"        # text | voice | hybrid
+  language: "vi"
+  log_level: "INFO"     # DEBUG | INFO | WARNING | ERROR
+  log_file: "jarvis.log"
+
+# --- MODELS ---
+models:
+  chat: "qwen2.5:7b"           # LLM model
+  embed: "nomic-embed-text"    # Embedding model
+  whisper: "tiny"              # tiny | base | small
+
+# --- RAG (PDF Search) ---
+rag:
+  enabled: true
+  pdf_path: "DATA/tailieu.pdf"
+  chroma_dir: "chroma_hierarchical"
+  
+  # Chunking
+  chunk_min: 200
+  chunk_max: 800
+  group_size: 10                # Chunks per super-chunk
+  
+  # Search
+  top_k_coarse: 3               # Stage 1
+  top_k_fine: 5                 # Stage 2
+  fuzzy_threshold: 0.7
+
+# --- VOICE ---
+voice:
+  enabled: true
+  
+  # Input (STT)
+  use_vad: true                 # Auto-detect khi nói xong
+  vad_silence_threshold: 0.02
+  vad_silence_duration: 1.0
+  
+  # Output (TTS)
+  tts_engine: "edge-tts"        # edge-tts | pyttsx3
+  tts_voice: "vi-VN-HoaiMyNeural"  # Giọng nữ Bắc
+  # tts_voice: "vi-VN-NamMinhNeural"  # Giọng nam Bắc
+
+# --- WINDOWS CONTROL ---
+windows:
+  enabled: true
+  confirm_critical: true        # Hỏi trước khi đóng window
+  fuzzy_threshold: 0.6
+  
+  # Apps được phép
+  allowed_apps:
+    calculator: "calc.exe"
+    notepad: "notepad.exe"
+    chrome: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    edge: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    word: "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+    excel: "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE"
+    vscode: "C:\\Users\\%USERNAME%\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+    cmd: "cmd.exe"
+  
+  # Apps KHÔNG được phép (nguy hiểm!)
+  blacklist:
+    - "regedit"
+    - "shutdown"
+    - "format"
+    - "diskpart"
+
+# --- CHAT ---
+chat:
+  max_history: 10               # Giữ 10 messages
+  enable_streaming: true        # Real-time response
+
+# --- RATE LIMITING ---
+rate_limit:
+  enabled: true
+  max_per_minute: 30
+
+# --- PRESETS (dùng --profile <name>) ---
+profiles:
+  # Laptop yếu
+  minimal:
+    models:
+      chat: "qwen:1.5b"
+      whisper: "tiny"
+    rag:
+      group_size: 5
+      top_k_coarse: 2
+      top_k_fine: 3
+    voice:
+      enabled: false
+  
+  # Máy mạnh
+  full:
+    models:
+      chat: "qwen2.5:7b"
+      whisper: "base"
+    rag:
+      group_size: 15
+      top_k_coarse: 5
+      top_k_fine: 10
+  
+  # Chỉ voice
+  voice_only:
+    rag:
+      enabled: false
+    voice:
+      enabled: true
+  
+  # Chỉ text
+  text_only:
+    voice:
+      enabled: false
